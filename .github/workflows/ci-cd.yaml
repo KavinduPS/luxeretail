@@ -18,6 +18,18 @@ jobs:
         with:
           java-version: "21"
           distribution: "temurin"
+          cache: "maven"
+
+      - name: Use Maven Central mirror
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<'EOF'
+          <settings><mirrors><mirror>
+            <id>google</id>
+            <mirrorOf>central</mirrorOf>
+            <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+          </mirror></mirrors></settings>
+          EOF
 
       - name: Compile all services
         working-directory: Backend
@@ -71,6 +83,18 @@ jobs:
         with:
           java-version: "21"
           distribution: "temurin"
+          cache: "maven"
+
+      - name: Use Maven Central mirror
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<'EOF'
+          <settings><mirrors><mirror>
+            <id>google</id>
+            <mirrorOf>central</mirrorOf>
+            <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+          </mirror></mirrors></settings>
+          EOF
 
       - name: Test and package
         working-directory: Backend/${{ matrix.service }}
