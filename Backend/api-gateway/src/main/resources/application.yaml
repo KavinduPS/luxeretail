@@ -17,10 +17,12 @@ spring:
               uri: ${PRODUCT_SERVICE_URL:http://localhost:8082}
               predicates:
                 - Path=/api/products/**,/api/categories/**
+                - Method=GET
             - id: payment-service
               uri: ${PAYMENT_SERVICE_URL:http://localhost:8083}
               predicates:
                 - Path=/api/payments/**
+                - Method=POST
             - id: order-service
               uri: ${ORDER_SERVICE_URL:http://localhost:8084}
               predicates:
@@ -29,6 +31,7 @@ spring:
               uri: ${INVENTORY_SERVICE_URL:http://localhost:8085}
               predicates:
                 - Path=/api/inventory/**
+                - Method=GET
 
 management:
   endpoints:

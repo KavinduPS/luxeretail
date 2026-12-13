@@ -130,3 +130,5 @@ jobs:
         run: |
           docker tag app:${{ github.sha }} $IMAGE:${{ github.sha }}
           docker push $IMAGE:${{ github.sha }}
+          docker tag app:${{ github.sha }} $IMAGE:latest
+          docker push $IMAGE:latest
