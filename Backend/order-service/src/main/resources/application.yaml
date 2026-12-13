@@ -1,6 +1,5 @@
 server:
   port: ${PORT:8084}
-  address: 127.0.0.1
 
 app:
   currency: ${SHOP_CURRENCY:USD}
