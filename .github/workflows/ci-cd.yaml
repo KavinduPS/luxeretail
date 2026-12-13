@@ -132,3 +132,13 @@ jobs:
           docker push $IMAGE:${{ github.sha }}
           docker tag app:${{ github.sha }} $IMAGE:latest
           docker push $IMAGE:latest
+
+      - name: Deploy to ECS
+        run: |
+          SERVICE=${{ matrix.service }}
+          if [ "$SERVICE" = "api-gateway" ]; then SERVICE=gateway-service; fi
+          aws ecs update-service \
+            --cluster luxeretail-cluster \
+            --service $SERVICE \
+            --force-new-deployment \
+            --region ap-southeast-2 > /dev/null
