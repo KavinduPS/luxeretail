@@ -22,7 +22,7 @@ jobs:
       - name: Compile all services
         working-directory: Backend
         run: |
-          for s in */; do (cd "$s" && ./mvnw -B -q compile); done
+          for s in */; do (cd "$s" && mvn -B -q compile); done
 
       - name: SonarCloud SAST Scan
         uses: SonarSource/sonarqube-scan-action@v8.5.1
@@ -76,7 +76,7 @@ jobs:
         working-directory: Backend/${{ matrix.service }}
         env:
           DB_URL: jdbc:postgresql://localhost:5432/postgres
-        run: ./mvnw -B verify
+        run: mvn -B verify
 
       - name: Build Container
         run: docker build -f Backend/Dockerfile -t app:${{ github.sha }} Backend/${{ matrix.service }}
